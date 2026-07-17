@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>داشبورد | زیست‌شناسی برای کودکان | علوم آموز</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&amp;family=Fredoka:wght@500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #f852aa;
+            --primary-dark: #e03e8f;
+            --primary-light: #ff74f3;
+            --light-bg: #fff0f8;
+            --shadow-pink: rgba(248, 82, 170, 0.15);
+        }
+        body { font-family: 'Vazirmatn', sans-serif; background: var(--light-bg); color: #333; }
+        .header-course {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 2.5rem 0;
+            border-radius: 0 0 30px 30px;
+        }
+        .progress { height: 1.3rem; background-color: #f0d4e8; }
+        .progress-bar { background: linear-gradient(90deg, var(--primary), var(--primary-dark)); }
+        .card { border: none; border-radius: 16px; box-shadow: 0 8px 30px var(--shadow-pink); transition: all 0.3s; }
+        .card:hover { transform: translateY(-6px); box-shadow: 0 15px 40px var(--shadow-pink); }
+        .module-item { padding: 1.1rem 0; border-bottom: 1px solid #eee; cursor: pointer; }
+        .module-item:hover { background: #fff0f8; border-radius: 12px; }
+        .module-item:last-child { border-bottom: none; }
+        .nav-link { color: white !important; }
+        .nav-link:hover { color: #fff0f8 !important; }
+        .today-lesson { background: linear-gradient(90deg, #fff0f8, white); border-left: 6px solid var(--primary); }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">علوم آموز 🌱</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" href="dashboard.html">داشبورد</a></li>
+                    <li class="nav-item"><a class="nav-link" href="course-biology.html">دوره‌ها</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="text-white small">سارا ۱۲ ساله <i class="fas fa-user-circle ms-1"></i></span>
+                    <button onclick="openAIChat()" class="btn btn-light btn-sm rounded-pill px-3">
+                        <i class="fas fa-robot me-1"></i>هوش مصنوعی من
+                    </button>
+                    <a href="#" class="btn btn-outline-light btn-sm rounded-pill">خروج</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- هدر داشبورد -->
+    <header class="header-course text-center">
+        <div class="container">
+            <h1 class="display-5 fw-bold mb-2">زیست‌شناسی برای کودکان کنجکاو</h1>
+            <p class="lead mb-4">خوش اومدی سارا! 🌱🧬 امروز هم یه قدم جلوتر بریم؟</p>
+            <div class="progress mx-auto mb-3" style="max-width: 520px;" id="overallProgress">
+                <div class="progress-bar" role="progressbar" style="width: 35%;" id="progressBar">۳۵٪ تکمیل شده</div>
+            </div>
+            <small class="d-block">۲۱ ساعت از ۶۰ ساعت • ۱ ماژول کامل شده</small>
+        </div>
+    </header>
+
+    <div class="container my-5">
+
+        <!-- درس امروز (برجسته) -->
+        <div class="today-lesson p-4 rounded-3 mb-5 shadow-sm">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <span class="badge bg-primary mb-2">درس امروز</span>
+                    <h3 class="fw-bold mb-1">ماژول ۲ • جلسه ۱: فتوسنتز چیه؟</h3>
+                    <p class="mb-0 text-muted">۱۰ دقیقه • ۲۰٪ پیشرفت ماژول ۲</p>
+                </div>
+                <a href="module2-lesson1.html" class="btn btn-primary btn-lg rounded-pill px-5">ادامه یادگیری →</a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- لیست ماژول‌ها -->
+            <div class="col-lg-8">
+                <h2 class="h3 fw-bold mb-4">درس‌های دوره</h2>
+
+                <div class="card p-4">
+                    <div onclick="goToModule(1)" class="module-item d-flex justify-content-between align-items-center">
+                        <div><h5 class="fw-bold mb-1">ماژول ۱: دنیای سلول</h5><small class="text-muted">۴ جلسه • ۸ ساعت</small></div>
+                        <span class="badge bg-success px-4 py-2">تکمیل شده ✅</span>
+                    </div>
+                    <div onclick="goToModule(2)" class="module-item d-flex justify-content-between align-items-center">
+                        <div><h5 class="fw-bold mb-1">ماژول ۲: گیاهان – کارخانه‌های سبز</h5><small class="text-muted">۵ جلسه • ۱۰ ساعت</small></div>
+                        <span class="badge bg-warning text-dark px-4 py-2">در حال انجام (۶۰٪)</span>
+                    </div>
+                    <div onclick="goToModule(3)" class="module-item d-flex justify-content-between align-items-center">
+                        <div><h5 class="fw-bold mb-1">ماژول ۳: بدن انسان</h5><small class="text-muted">۶ جلسه • ۱۲ ساعت</small></div>
+                        <span class="badge bg-secondary px-4 py-2">شروع نشده</span>
+                    </div>
+                    <div onclick="goToModule(4)" class="module-item d-flex justify-content-between align-items-center">
+                        <div><h5 class="fw-bold mb-1">ماژول ۴: جانوران</h5><small class="text-muted">۵ جلسه • ۱۰ ساعت</small></div>
+                        <span class="badge bg-secondary px-4 py-2">شروع نشده</span>
+                    </div>
+                    <div onclick="goToModule(5)" class="module-item d-flex justify-content-between align-items-center">
+                        <div><h5 class="fw-bold mb-1">ماژول ۵: طبیعت و تعادل</h5><small class="text-muted">۵ جلسه • ۱۰ ساعت</small></div>
+                        <span class="badge bg-secondary px-4 py-2">شروع نشده</span>
+                    </div>
+                    <div onclick="goToModule(6)" class="module-item d-flex justify-content-between align-items-center">
+                        <div><h5 class="fw-bold mb-1">ماژول ۶: دانشمند کوچک بشو</h5><small class="text-muted">۴ جلسه • ۱۰ ساعت</small></div>
+                        <span class="badge bg-secondary px-4 py-2">شروع نشده</span>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-3 d-md-flex justify-content-center mt-4">
+                    <a href="module2-lesson1.html" class="btn btn-primary btn-lg px-5 py-3 rounded-pill flex-fill">ادامه یادگیری</a>
+                    <a href="https://phet.colorado.edu/fa/simulation/photosynthesis" target="_blank" class="btn btn-outline-primary btn-lg px-5 py-3 rounded-pill flex-fill">
+                        <i class="fas fa-flask me-2"></i>شبیه‌ساز آزمایشگاه مجازی
+                    </a>
+                </div>
+            </div>
+
+            <!-- سایدبار -->
+            <div class="col-lg-4">
+                <div class="card p-4 sticky-top" style="top: 2rem;">
+                    <h4 class="h5 fw-bold text-primary mb-4">وضعیت یادگیری تو</h4>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between"><span>پیشرفت کلی</span><strong id="sidebarProgress">۳۵٪</strong></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>زمان صرف شده</span><strong>۲۱ ساعت</strong></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>ماژول‌های تکمیل</span><strong>۱ از ۶</strong></li>
+                        <li class="list-group-item d-flex justify-content-between"><span>امتیاز جمع‌شده</span><strong class="text-warning">۴۲۰ ⭐</strong></li>
+                    </ul>
+                    <button onclick="openAIChat()" class="btn btn-primary w-100 py-3 rounded-pill mb-3">
+                        <i class="fas fa-robot me-2"></i>چت با هوش مصنوعی شخصی
+                    </button>
+                    <p class="text-muted small text-center"><i class="fas fa-certificate me-2"></i>۱۰۰٪ = گواهی رایگان + جایزه ویژه!</p>
+                </div>
+
+                <div class="card bg-white p-4 text-center mt-4">
+                    <i class="fas fa-rocket fa-3x text-primary mb-3"></i>
+                    <h5 class="fw-bold">تو فوق‌العاده‌ای!</h5>
+                    <p class="small text-muted">فقط ۳۰ دقیقه در روز → تا ۲ ماه دیگه دانشمند کوچولو می‌شی 🌟</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal چت AI -->
+    <div class="modal fade" id="aiModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">دستیار هوش مصنوعی من 🧠</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" style="height: 380px; overflow-y: auto;" id="chatBody">
+                    <p class="text-muted text-center mt-5">سلام سارا! امروز در مورد فتوسنتز سؤالی داری؟ 🌿</p>
+                </div>
+                <div class="modal-footer">
+                    <input type="text" id="chatInput" class="form-control" placeholder="سؤالت رو بنویس...">
+                    <button onclick="sendFakeMessage()" class="btn btn-primary">ارسال</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-white py-4 text-center border-top">
+        <p class="mb-0 text-muted">© ۱۴۰۴ علوم آموز – همه حقوق محفوظ است</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function goToModule(n) {
+            const urls = {
+                1: "module1.html",
+                2: "module2-lesson1.html",
+                3: "module3.html",
+                4: "module4.html",
+                5: "module5.html",
+                6: "module6.html"
+            };
+            window.location.href = urls[n];
+        }
+
+        function openAIChat() {
+            new bootstrap.Modal(document.getElementById('aiModal')).show();
+        }
+
+        function sendFakeMessage() {
+            const input = document.getElementById('chatInput');
+            if (!input.value.trim()) return;
+            const chatBody = document.getElementById('chatBody');
+            chatBody.innerHTML += `
+                <div class="text-end mb-2"><span class="badge bg-primary">${input.value}</span></div>
+                <div class="text-start mb-3"><span class="badge bg-light text-dark">عالی! می‌خوای شبیه‌ساز فتوسنتز رو با هم امتحان کنیم؟ 🌞</span></div>
+            `;
+            chatBody.scrollTop = chatBody.scrollHeight;
+            input.value = '';
+        }
+
+        // تست افزایش پیشرفت (فقط برای دمو)
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (btn.textContent.includes('ادامه')) {
+                    let prog = 35;
+                    const bar = document.getElementById('progressBar');
+                    const sidebar = document.getElementById('sidebarProgress');
+                    const interval = setInterval(() => {
+                        prog += 5;
+                        bar.style.width = prog + '%';
+                        bar.textContent = prog + '٪';
+                        sidebar.textContent = prog + '٪';
+                        if (prog >= 50) clearInterval(interval);
+                    }, 150);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

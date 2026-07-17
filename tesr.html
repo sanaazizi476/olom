@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آزمایشگاه مجازی شیمی - تیتراسیون</title>
+  <style>
+    body {
+      font-family: Tahoma, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .lab {
+      display: flex;
+      padding: 20px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .apparatus {
+      flex: 1;
+      min-width: 400px;
+      text-align: center;
+    }
+    .beaker {
+      width: 200px;
+      height: 250px;
+      border: 8px solid #34495e;
+      border-top: 30px solid #34495e;
+      border-radius: 10px 10px 50px 50px;
+      margin: 30px auto;
+      position: relative;
+      background: linear-gradient(#fff, #e8f0ff);
+      overflow: hidden;
+    }
+    .liquid {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 60%;
+      background: #3498db;
+      transition: all 0.4s;
+    }
+    .burette {
+      width: 40px;
+      height: 220px;
+      background: #ecf0f1;
+      border: 6px solid #2c3e50;
+      margin: 0 auto;
+      border-radius: 20px;
+      position: relative;
+    }
+    .controls {
+      flex: 1;
+      min-width: 350px;
+    }
+    button {
+      padding: 12px 20px;
+      margin: 8px 5px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-add {
+      background: #e74c3c;
+      color: white;
+    }
+    .btn-reset {
+      background: #7f8c8d;
+      color: white;
+    }
+    .info {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+    }
+    .ph-meter {
+      font-size: 28px;
+      font-weight: bold;
+      padding: 15px;
+      background: #2c3e50;
+      color: #2ecc71;
+      border-radius: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🧪 آزمایشگاه مجازی شیمی</h1>
+      <h2>تیتراسیون اسید کلریدریک با هیدروکسید سدیم</h2>
+    </header>
+
+    <div class="lab">
+      <!-- تجهیزات -->
+      <div class="apparatus">
+        <h3>بورس (NaOH)</h3>
+        <div class="burette"></div>
+        
+        <h3 style="margin-top:30px"> beaker (HCl + شناساگر)</h3>
+        <div class="beaker" id="beaker">
+          <div class="liquid" id="liquid"></div>
+        </div>
+        <p id="status" style="font-weight:bold; color:#e74c3c;">اسیدی (قرمز)</p>
+      </div>
+
+      <!-- کنترل‌ها -->
+      <div class="controls">
+        <div class="info">
+          <strong>مقادیر اولیه:</strong><br>
+          حجم اسید: <strong id="acid-vol">25</strong> میلی‌لیتر<br>
+          غلظت اسید: <strong>0.1 M</strong><br>
+          غلظت باز: <strong>0.1 M</strong>
+        </div>
+
+        <button class="btn-add" onclick="addDrop()">اضافه کردن قطره NaOH</button>
+        <button class="btn-add" onclick="add10Drops()">اضافه کردن ۱۰ قطره</button>
+        <button class="btn-reset" onclick="resetLab()">شروع دوباره</button>
+
+        <div class="info">
+          <strong>حجم باز اضافه شده:</strong> <span id="base-vol">0</span> میلی‌لیتر
+        </div>
+
+        <div class="ph-meter" id="ph">pH = 1.0</div>
+
+        <div class="info">
+          <strong>شناساگر:</strong> فنول‌فتالئین<br>
+          <span style="color:#e74c3c">قرمز ← بی‌رنگ → صورتی</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let baseVolume = 0;
+    const acidVolume = 25;
+    const concentration = 0.1;
+    const equivalencePoint = 25; // میلی‌لیتر
+
+    function updateDisplay() {
+      document.getElementById('base-vol').textContent = baseVolume.toFixed(1);
+      
+      // محاسبه pH
+      let ph;
+      if (baseVolume < equivalencePoint) {
+        let remainingAcid = acidVolume * concentration - baseVolume * concentration;
+        ph = -Math.log10(remainingAcid / (acidVolume + baseVolume));
+      } else if (baseVolume === equivalencePoint) {
+        ph = 7;
+      } else {
+        let excessBase = (baseVolume - equivalencePoint) * concentration;
+        ph = 14 + Math.log10(excessBase / (acidVolume + baseVolume));
+      }
+
+      ph = Math.min(Math.max(ph, 1), 13);
+      document.getElementById('ph').textContent = `pH = ${ph.toFixed(1)}`;
+
+      // تغییر رنگ مایع
+      const liquid = document.getElementById('liquid');
+      const status = document.getElementById('status');
+      
+      if (ph < 8.2) {
+        liquid.style.background = '#3498db'; // آبی (اسیدی)
+        status.textContent = 'اسیدی (رنگ فنول‌فتالئین: بی‌رنگ)';
+        status.style.color = '#2980b9';
+      } else {
+        liquid.style.background = '#ff69b4'; // صورتی (قلیایی)
+        status.textContent = 'قلیایی (رنگ فنول‌فتالئین: صورتی)';
+        status.style.color = '#e74c3c';
+      }
+
+      // افزایش ارتفاع مایع
+      liquid.style.height = Math.min(60 + baseVolume * 1.2, 85) + '%';
+    }
+
+    function addDrop() {
+      baseVolume += 0.5;
+      if (baseVolume > 50) baseVolume = 50;
+      updateDisplay();
+    }
+
+    function add10Drops() {
+      baseVolume += 5;
+      if (baseVolume > 50) baseVolume = 50;
+      updateDisplay();
+    }
+
+    function resetLab() {
+      baseVolume = 0;
+      updateDisplay();
+    }
+
+    // شروع اولیه
+    window.onload = () => {
+      updateDisplay();
+    };
+  </script>
+</body>
+</html>
